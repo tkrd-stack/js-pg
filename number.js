@@ -1,6 +1,3 @@
-/**
- * 数値型
- */
 //整数
 //10進数
 let num = -10;
@@ -25,10 +22,6 @@ console.log(float);
 //指数表現
 let float2 = 0.12345e-10;
 console.log(float2);
-
-/**
- * Number関数
- */
 
 //文字列から数値への変換
 let data1 = '888abc';
@@ -62,3 +55,33 @@ console.log(typeof ('14' - 0));
 Number.isInteger(1);
 Number.isNaN(undefined);
 Number.isFinite(0);
+
+//小数点以下の数値を丸めたい
+console.log(Math.trunc(4.56));
+console.log(Math.trunc(-4.56));
+console.log(Math.ceil(4.56));
+console.log(Math.ceil(-4.56));
+console.log(Math.floor(4.56));
+console.log(Math.floor(-4.56));
+console.log(Math.round(4.56));
+console.log(Math.round(-4.56));
+//任意の桁数で小数点を丸めたい
+let num5 = 123.456;
+console.log(num5.toFixed(2));
+console.log(num5.toFixed(5));
+console.log(num5.toPrecision(2));
+console.log(num5.toPrecision(8));
+
+//n進数を求めたい
+let num6 = 255;
+console.log(num6.toString(2));
+console.log(num6.toString(8));
+console.log(num6.toString(16));
+console.log(num6.toString(32));
+
+//乱数
+let min = 100;
+let max = 200;
+console.log(Math.floor(Math.random() * (max - min + 1)) + min);
+console.log(Math.random());
+console.log(Math.floor(Math.random() * 100));

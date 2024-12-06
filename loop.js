@@ -34,3 +34,50 @@ let array2 = ['a', 'b', 'c', 'd', 'e'];
 for (const element of array2) {
   console.log(element);
 }
+
+//途中で中断
+let data = ['切る', 'まとめる', '', '焼く', '煮る'];
+let data2 = [
+  ['お茶', 'おにぎり'],
+  ['コーヒー', 'サンドイッチ'],
+  ['肉じゃが', '唐揚げ'],
+  ['紅茶', 'ケーキ'],
+];
+
+//単一のループ
+console.log('---break---');
+console.log('---single---');
+for (const v of data) {
+  if (!v) break;
+
+  console.log(v);
+}
+//入れ子のループ ラベル構文
+console.log('---nest---');
+nest: for (const arr of data2) {
+  for (const value of arr) {
+    if (value === '唐揚げ') break nest;
+    console.log(value);
+  }
+}
+console.log('---end---');
+
+//スキップ
+//単一のループ
+console.log('---skip---');
+console.log('---single---');
+for (const v of data) {
+  if (!v) continue;
+  console.log(v);
+}
+
+//入れ子のループ
+console.log('---nest---');
+for (const arr of data2) {
+  for (const value of arr) {
+    if (value === '唐揚げ') continue;
+    console.log(value);
+  }
+}
+
+console.log('---end---');
