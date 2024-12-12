@@ -196,7 +196,7 @@ console.log('copy2', copy2);
  * @returns ランダムな文字列
  */
 
-function randomName() {
+function randomElement() {
   return Array.from({ length: 5 }, () =>
     Math.random().toString(32).substring(2, 5)
   );
@@ -204,7 +204,7 @@ function randomName() {
 
 //配列の内容を順に処理
 
-let arr1 = randomName();
+let arr1 = randomElement();
 let result = [];
 //アロー関数だとthisが効かない
 // arr1.forEach((v) => {
@@ -219,28 +219,28 @@ arr1.forEach(function (v, i, arr) {
 console.log('result', arr1);
 
 //配列の要素を順番に加工
-let arr2 = randomName();
+let arr2 = randomElement();
 arr2 = arr2.map(function (v, i, arr) {
   return v + '#';
 });
 console.log('map', arr2);
 
 //配列の要素内を特定の条件で絞る
-let arr3 = randomName();
+let arr3 = randomElement();
 arr3 = arr3.filter(function (v, i, arr) {
   return v.includes('f');
 });
 console.log('arr3', arr3);
 
 //配列の要素内が与えられた条件に全て合致する
-let arr4 = randomName();
+let arr4 = randomElement();
 arr4 = arr4.every(function (v, i, arr) {
   return v.length < 2;
 });
 console.log('arr4', arr4);
 
 //配列の要素内が与えられた条件に1つでも合致する
-let arr5 = randomName();
+let arr5 = randomElement();
 arr5 = arr5.some(function (v, i, arr) {
   return v.includes('a');
 });
@@ -257,3 +257,18 @@ console.log('arr6', arr6);
 // console.log(arr6.indexOf(1700)); //任意の条件ではなく特定の条件かつ数値は配列のindexを指定してしまうよ。
 
 //配列ないの要素を順に処理して単一の結果にまとめる
+let arr7 = ['2', '3', '4'];
+//左　-> 右
+console.log(
+  'arr7',
+  arr7.reduce(function (result, value, index, array) {
+    return result + value;
+  }, 1)
+);
+//右 -> 左
+console.log(
+  'arr7',
+  arr7.reduceRight(function (result, value, index, array) {
+    return result + value;
+  }, 1)
+);

@@ -1,0 +1,24 @@
+/* input:valid {
+  color: aqua;
+}
+
+input:out-of-range {
+  background-color: red;
+} */
+
+#nameError {
+  color: red;
+}
+
+/* #styleTest {
+  background-color: antiquewhite;
+} */
+
+.highlighted {
+  background-color: red;
+}
+
+.add_style {
+  border: 10px red;
+  background-color: blue;
+}

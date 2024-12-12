@@ -29,7 +29,7 @@ for (const key in object) {
   }
 }
 
-// 列挙可能なオブジェクトの列挙
+// 列挙可能（イテレタブル）なオブジェクトの列挙
 let array2 = ['a', 'b', 'c', 'd', 'e'];
 for (const element of array2) {
   console.log(element);
