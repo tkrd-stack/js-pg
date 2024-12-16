@@ -2,11 +2,11 @@
 /**
  * 取得
  */
-//id属性から要素を取得　返り値:Elementオブジェクト
+//id属性から要素を取得 返り値:Elementオブジェクト
 let id = document.getElementById('menubar');
 console.log('id', id.textContent);
 
-//tagから要素を取得　返り値:HTMLCollectionオブジェクト
+//tagから要素を取得 返り値:HTMLCollectionオブジェクト
 let tag = document.getElementsByTagName('li');
 for (const element of tag) {
   console.log('tag', element.textContent);
@@ -65,7 +65,7 @@ console.log('strong', strong.hasAttribute('class'));
 //要素のプロパティを取得・設定
 //フォームの入力値
 let name = document.getElementById('name');
-document.getElementById('submit').addEventListener('click', function (e) {
+document.getElementById('submit').addEventListener('click', function () {
   console.log('name.value', name.value);
   console.log(name.getAttribute('value'));
 });
@@ -77,7 +77,7 @@ console.log('name', name.getAttribute('disabled'));
 console.log('win', win.getAttribute('value'));
 console.log('win', win.selected);
 console.log('mac', mac.selected);
-console.log('linux', win.selected);
+console.log('linux', linux.selected);
 
 //要素配下のテキストを設定
 let sm = document.getElementsByTagName('small');
@@ -142,7 +142,7 @@ reader.addEventListener(
 
 document.getElementById('display').addEventListener(
   'click',
-  function (e) {
+  function () {
     reader.readAsText(file.files[0], 'UTF-8');
   },
   false
@@ -157,7 +157,7 @@ reader.addEventListener(
   false
 );
 
-binary_file.addEventListener('change', function (e) {
+binary_file.addEventListener('change', function () {
   let input = binary_file.files[0];
   reader.readAsDataURL(input);
 });
@@ -166,7 +166,7 @@ binary_file.addEventListener('change', function (e) {
 let result_upload = document.getElementById('result_upload');
 let upfile = document.getElementById('upfile');
 
-upfile.addEventListener('change', function (e) {
+upfile.addEventListener('change', function () {
   let f = upfile.files[0];
 
   let data = new FormData();

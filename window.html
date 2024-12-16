@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <button
+      type="button"
+      id="btn1"
+    >
+      移動
+    </button>
+
+    <div class="desc">
+      <div id="chap1">
+        <h3>第1章：WINGSプロジェクト誕生</h3>
+        <p>
+          WINGSプロジェクトは、当初、ライター山田祥寛のサポート（検証・査読・校正作業）集団という位置づけで開始されたコミュニティでしたが、2002年12月にメンバを大幅に増強し、本格的な執筆者プロジェクトとして生まれ変わりました。
+        </p>
+        <p>
+          その後、「基礎PHP」インプレス）の執筆を皮切りに、「Java
+          PRESS」「Web+DB PRESS」（技術評論社）、「＠IT」（IT
+          Media）、「CodeZine」（翔泳社）のような紙／ネットワークを問わず、広い媒体で実績を積んで、現在に至ります。
+        </p>
+        <p>
+          2005年5月には「有限会社
+          WINGSプロジェクト」として法人化を果たし、ますます質の高い情報を読者の方々にお届けしてまいります。
+        </p>
+      </div>
+      <div id="chap2">
+        <h3>第2章：WINGSプロジェクトメンバー募集</h3>
+        <p>
+          現在、WINGSプロジェクトでは、ご一緒にお仕事ができる仲間を募集中です。
+        </p>
+        <p>
+          能力のある方はもちろんですが、移り変わりの激しいこの世界、とにかく向上心と探究心、そして粘り強さのある人材を、われわれは求めています。
+        </p>
+        <p>
+          興味のある方は、WINGSプロジェクト採用担当まで、E-Mailにてご連絡ください。
+        </p>
+      </div>
+      <div>
+        <form
+          action="./upload.php"
+          method="post"
+        >
+          <label for="firstname">firstname</label>
+          <input
+            type="text"
+            name="firstname"
+            id="firstname"
+          />
+          <label for="lastname">lastname</label>
+          <input
+            type="text"
+            name="lastname"
+            id="lastname"
+          />
+          <button type="submit">submit</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      console.time('checkTime');
+      let winds = document.getElementById('chap1');
+      console.log('log', winds);
+      console.dir('dir', winds);
+      document.getElementById('btn1').addEventListener('click', function (e) {
+        // window.scrollTo(50, 300);
+        // window.scrollBy(0, window.innerHeight);
+        document.getElementById('chap2').scrollIntoView(true);
+      });
+    </script>
+
+    <form action="">
+      <input
+        type="button"
+        id="btn"
+        value="ページを移動"
+      />
+    </form>
+    <button id="start">スタート</button><br />
+    <button id="stop">ストップ</button><br />
+    <button id="intervalS">start</button><br />
+    <button id="intervalE">end</button><br />
+    <div id="result"></div>
+    <button id="link">クリック</button>
+    <script>
+      document.getElementById('link').addEventListener('click', function (e) {
+        // location.href = './index2.html';
+        // location.assign('index2.html');
+        location.replace('index2.html');
+      });
+      document.getElementById('btn').addEventListener('click', function (e) {
+        if (window.confirm('ページを移動してもいいですか？')) {
+          location.href = 'https://google.com';
+        }
+      });
+      let handler = function (message) {
+        console.log(message);
+      };
+      setTimeout(handler, 1000, 'こんにちは！');
+      setTimeout(handler, 8000, 'さようなら！');
+
+      let timer;
+      document.getElementById('intervalS').addEventListener(
+        'click',
+        (e) => {
+          timer = setInterval(function () {
+            document.getElementById('result').textContent = new Date();
+          }, 1000);
+        },
+        false
+      );
+      document.getElementById('intervalE').addEventListener('click', (e) => {
+        clearInterval(timer);
+      });
+      function showTime() {
+        console.log(new Date());
+        setTimeout(showTime, 1000);
+      }
+      // showTime();
+      console.log('表示領域の高さ', window.innerHeight);
+      console.log('表示領域の幅', window.innerWidth);
+      console.log('ブラウザ外側の高さ', window.outerHeight);
+      console.log('ブラウザ外側の幅', window.outerWidth);
+      console.timeEnd('checkTime');
+    </script>
+    <!-- <script src="./window.js"></script> -->
+  </body>
+</html>

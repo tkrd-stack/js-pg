@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>cookie</title>
+  </head>
+  <body>
+    <script>
+      function setCookie(name, value, opts) {
+        let cook = '';
+        cook += name + '=' + encodeURIComponent(value);
+        console.log('value', cook);
+        if (opts.expires) {
+          let exp = new Date();
+          exp.setDate(exp.getDate() + opts.expires);
+          cook += '; expires ' + exp.toUTCString();
+        }
+        if (opts.maxAge) {
+          cool += '; max-age=' + opts.maxAge;
+        }
+        if (opts.domain) {
+          cool += '; domain=' + opts.domain;
+        }
+        if (opts.path) {
+          cool += '; path=' + opts.path;
+        }
+        if (opts.secure) {
+          cool += '; secure';
+        }
+        document.cookie = cook;
+      }
+
+      setCookie('Author', '名無しの権平', { expires: 90 });
+
+      function getCookie(name) {
+        let value = null;
+        let cookies = document.cookie.split(';');
+        cookies.forEach((c) => {
+          let kv = c.split('=');
+          if (kv[0] === name) {
+            value = decodeURIComponent(kv[1]);
+          }
+        });
+        return value;
+      }
+
+      console.log(getCookie('Author'));
+    </script>
+  </body>
+</html>

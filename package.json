@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "express": "^4.21.2",
+    "jquery": "^3.7.1",
+    "jsdoc": "^4.0.4",
+    "nodemon": "^3.1.9"
+  },
+  "name": "js-pg",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon --ext js,html server.js",
+    "lint": "eslint ./*.js",
+    "doc": "jsdoc object.js -r"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.13.0"
+  }
+}

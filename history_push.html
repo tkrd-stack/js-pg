@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <input
+      type="button"
+      value="加算"
+      id="btn"
+    />
+    <span id="counter">0</span>回クリックされました。
+    <script>
+      let state = 0;
+      let counter = document.getElementById('counter');
+      document.getElementById('btn').addEventListener('click', (e) => {
+        counter.textContent = ++state;
+        history.pushState(state, 'State' + state, state + 'html');
+        console.log(state, 'State' + state, state + 'html');
+      });
+      window.addEventListener('popstate', (e) => {
+        state = e.state;
+        counter.textContent = state;
+      });
+    </script>
+  </body>
+</html>

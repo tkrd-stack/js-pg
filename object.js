@@ -97,6 +97,7 @@ console.log(men.memo);
 console.log(delete men.memo);
 for (const key in men) {
   if (Object.prototype.hasOwnProperty.call(men, key)) {
+    /* empty */
   }
   console.log('men', key);
 }

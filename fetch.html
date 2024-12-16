@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <input
+      type="button"
+      value="現在日時"
+      id="btn"
+    />
+    <p id="fetch"></p>
+    <form
+      action=""
+      id="myform"
+    >
+      <label for="name">氏名：</label>
+      <input
+        type="text"
+        name="name"
+        id="name"
+      />
+      <input
+        type="button"
+        value="送信"
+        id="name_btn"
+      />
+    </form>
+
+    <p id="name_result"></p>
+    <script>
+      document.getElementById('btn').addEventListener('click', (e) => {
+        fetch('fetch.js')
+          .then((res) => {
+            return res.arrayBuffer();
+          })
+          .then((res) => {
+            document.getElementById('fetch').textContent = res;
+          })
+          .catch((e) => {
+            window.alert(e.message);
+          });
+      });
+      //GET
+      let name_result = document.getElementById('name_result');
+      document.getElementById('name_btn').addEventListener('click', (e) => {
+        let params = new URLSearchParams();
+        params.set('name', document.getElementById('name').value);
+        fetch('http://localhost:8000/' + params.toString())
+          .then((res) => {
+            return res.text();
+          })
+          .then((text) => {
+            name_result.textContent = text;
+          }, false);
+      });
+      //POST
+      // document.getElementById('name_btn').addEventListener('click', (e) => {
+      //   let data = new FormData(document.getElementById('myform'));
+      //   fetch('http://localhost:8000/', {
+      //     method: 'POST',
+      //     body: data,
+      //   })
+      //     .then((res) => {
+      //       return res.text();
+      //     })
+      //     .then((text) => {
+      //       document.getElementById('result').textContent = text;
+      //     });
+      // });
+
+      let data = { mid: '001', name: '我妻善逸', age: 40 };
+      document.getElementById('name_btn').addEventListener(
+        'click',
+        fetch('http://localhost:8000', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify(data),
+        })
+          .then((rep, res) => {
+            console.log('req', req);
+            return res.text();
+          })
+          .then((text) => {
+            console.log('text', text);
+          })
+          .catch((e) => {
+            console.log('e', e);
+          })
+      );
+    </script>
+  </body>
+</html>

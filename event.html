@@ -36,6 +36,57 @@
       <li><span id="focusout"></span></li>
     </ul>
     <div id="box">click here</div>
+    <div
+      id="mouseEvent"
+      style="
+        margin: 50px;
+        top: 30px;
+        left: 30px;
+        width: 300px;
+        height: 300px;
+        border: 1px solid #000;
+      "
+    ></div>
+    <form action="">
+      キーボード入力
+      <input
+        type="text"
+        name="key"
+        id="key"
+      />
+    </form>
+    <form>
+      <input
+        type="button"
+        value="朝の挨拶"
+        data-text="おはよう"
+      />
+      <input
+        type="button"
+        value="昼の挨拶"
+        data-text="こんにちは"
+      />
+      <input
+        type="button"
+        value="夜の挨拶"
+        data-text="こんばんは"
+      />
+    </form>
+    <input
+      type="button"
+      value="クリック"
+      id="btn"
+    />
+    <p>入力したコード<span id="code"></span></p>
+
+    <div id="outer2">
+      <p>外側</p>
+      <a
+        href="https://google.com"
+        id="inner2"
+        >内側</a
+      >
+    </div>
     <script src="./event.js"></script>
   </body>
 </html>

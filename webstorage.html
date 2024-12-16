@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>greet1: <span id="result1"></span></div>
+    <div>greet2: <span id="result2"></span></div>
+    <div>greet3: <span id="result3"></span></div>
+    <div>氏名: <span id="result4"></span></div>
+    <div>年齢: <span id="result5"></span></div>
+    <div>職業: <span id="result6"></span></div>
+    <script>
+      let result1 = document.getElementById('result1');
+      let result2 = document.getElementById('result2');
+      let result3 = document.getElementById('result3');
+      // let st = localStorage;
+      let st = sessionStorage;
+      st.setItem('greet1', 'おはよう');
+      st.greet2 = 'こんにちは';
+      st['greet3'] = 'こんばんは';
+      let info = {
+        name: '根来',
+        age: 30,
+      };
+      st.setItem('data', JSON.stringify(info));
+      console.log(st.getItem('greet2'));
+      for (let i = 0; i < st.length; i++) {
+        const element = st.key(i);
+        console.log('element', element);
+      }
+      window.addEventListener('storage', (e) => {
+        console.log(e.key);
+        console.log(e.oldValue);
+        console.log(e.newValue);
+        console.log(e.url);
+      });
+      st.greet2 = 'shi';
+    </script>
+  </body>
+</html>

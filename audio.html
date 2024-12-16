@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <audio
+      src="./game.mp3"
+      controls
+      type
+      preload="auto"
+    >
+      利用できません。
+    </audio>
+    <input
+      type="button"
+      id="start"
+      value="再生"
+    />
+    <input
+      type="button"
+      id="stop"
+      value="停止"
+    />
+  </body>
+  <script>
+    let audio = new Audio('./game.mp3');
+    let result = audio.canPlayType('audio/mp3');
+    document.getElementById('start').addEventListener(
+      'click',
+      (e) => {
+        if (result.match(/^(probably|maybe)$/)) {
+          audio.play();
+          audio.loop = true;
+        }
+      },
+      false
+    );
+
+    document.getElementById('stop').addEventListener('click', () => {
+      audio.pause();
+    });
+  </script>
+</html>
